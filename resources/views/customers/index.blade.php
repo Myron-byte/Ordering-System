@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Customers - Classic Model Cars</title>
+    <title>Customers - The Classic Club</title>
     <style>
         * {
             margin: 0;
@@ -260,13 +260,65 @@
             font-size: 13px;
             color: #777;
         }
+
+        .pagination-buttons {
+            display: flex;
+            gap: 0;
+            align-items: center;
+        }
+
+        .pagination-custom {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 4px;
+        }
+
+        .pagination-custom .page-item {
+            display: inline-block;
+        }
+
+        .pagination-custom .page-item.disabled .page-link {
+            opacity: 0.5;
+            cursor: not-allowed;
+            color: #ccc;
+        }
+
+        .pagination-custom .page-link {
+            display: inline-block;
+            padding: 6px 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: white;
+            color: #333;
+            font-size: 12px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            min-width: 36px;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .pagination-custom .page-link:hover:not(.disabled) {
+            background-color: #f0f2f5;
+            border-color: #1a1f2e;
+            color: #1a1f2e;
+        }
+
+        .pagination-custom .page-item.active .page-link {
+            background-color: #1a1f2e;
+            border-color: #1a1f2e;
+            color: white;
+            cursor: default;
+        }
     </style>
 </head>
 <body>
 
     <!-- Sidebar -->
     <aside class="sidebar">
-        <div class="sidebar-brand">Classic Model Cars</div>
+        <div class="sidebar-brand">The Classic Club</div>
         <nav class="sidebar-nav">
             <a href="{{ route('dashboard') }}">Dashboard</a>
             <a href="{{ route('orders.index') }}">Orders</a>

@@ -315,28 +315,61 @@
 
         .pagination-buttons {
             display: flex;
-            gap: 6px;
+            gap: 0;
+            align-items: center;
         }
 
-        .page-btn {
-            padding: 6px 12px;
-            border-radius: 6px;
+        .pagination-custom {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 4px;
+        }
+
+        .pagination-custom .page-item {
+            display: inline-block;
+        }
+
+        .pagination-custom .page-item.disabled .page-link {
+            opacity: 0.5;
+            cursor: not-allowed;
+            color: #ccc;
+        }
+
+        .pagination-custom .page-link {
+            display: inline-block;
+            padding: 6px 10px;
             border: 1px solid #ddd;
+            border-radius: 4px;
             background: white;
-            font-size: 13px;
-            cursor: pointer;
             color: #333;
-            transition: all 0.15s;
+            font-size: 12px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            min-width: 36px;
+            text-align: center;
+            line-height: 1.4;
         }
 
-        .page-btn.active {
-            background: #1a1f2e;
-            color: white;
+        .pagination-custom .page-link:hover:not(.disabled) {
+            background-color: #f0f2f5;
             border-color: #1a1f2e;
+            color: #1a1f2e;
         }
 
-        .page-btn:hover:not(.active) {
-            background: #f0f0f0;
+        .pagination-custom .page-item.active .page-link {
+            background-color: #1a1f2e;
+            border-color: #1a1f2e;
+            color: white;
+            cursor: default;
+        }
+
+        .pagination-custom .page-link:contains('‹'),
+        .pagination-custom .page-link:contains('›') {
+            font-size: 14px;
+            padding: 6px 8px;
+            min-width: auto;
         }
 
         /* ── Vehicles Preview ── */

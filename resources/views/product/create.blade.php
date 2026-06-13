@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Vehicle - Classic Model Cars</title>
+    <title>Add Vehicle - The Classic Club</title>
     <style>
         * {
             margin: 0;
@@ -230,12 +230,15 @@
 
     <!-- Sidebar -->
     <aside class="sidebar">
-        <div class="sidebar-brand">Classic Model Cars</div>
+        <div class="sidebar-brand">The Classic Club</div>
         <nav class="sidebar-nav">
             <a href="{{ route('dashboard') }}">Dashboard</a>
             <a href="{{ route('orders.index') }}">Orders</a>
             <a href="{{ route('vehicles.index') }}" class="active">Vehicles</a>
             <a href="{{ route('customers.index') }}">Customers</a>
+            <a href="{{ route('offices.index') }}">Offices</a>
+            <a href="{{ route('employees.index') }}">Employees</a>
+            <a href="{{ route('payments.index') }}" class="active">Payments</a>
         </nav>
     </aside>
 
