@@ -32,11 +32,11 @@ class OrderController extends Controller
         // Get today's date for auto-population
         $todayDate = now()->format('Y-m-d');
         
-        // Get all available books/products grouped by productLine
-        $books = Product::with('productLine')->orderBy('productLine')->orderBy('productName')->get();
-        $booksByType = $books->groupBy('productLine');
+        // Get all available vehicles/products grouped by productLine
+        $vehicles = Product::with('productLine')->orderBy('productLine')->orderBy('productName')->get();
+        $vehiclesByType = $vehicles->groupBy('productLine');
         
-        return view('orders.create', compact('formattedOrderNumber', 'todayDate', 'booksByType', 'books'));
+        return view('orders.create', compact('formattedOrderNumber', 'todayDate', 'vehiclesByType', 'vehicles'));
     }
 
     /**
@@ -52,15 +52,15 @@ class OrderController extends Controller
             'shippedDate' => 'nullable|date',
             'status' => 'required|in:Pending,Processing,Completed,Cancelled,Shipped',
             'comments' => 'nullable|string',
-            'books' => 'required|array',
-            'books.*' => 'required|string|exists:products,productCode',
+            'vehicles' => 'required|array',
+            'vehicles.*' => 'required|string|exists:products,productCode',
             'quantities' => 'required|array',
             'quantities.*' => 'required|integer|min:1',
         ]);
 
         // Validate stock availability BEFORE creating order
         $stockErrors = [];
-        foreach ($validated['books'] as $index => $productCode) {
+        foreach ($validated['vehicles'] as $index => $productCode) {
             $product = Product::find($productCode);
             $quantity = $validated['quantities'][$index] ?? 1;
             
@@ -110,8 +110,8 @@ class OrderController extends Controller
 
         $order = Order::create($orderData);
 
-        // Add order details for each selected book
-        foreach ($validated['books'] as $index => $productCode) {
+        // Add order details for each selected vehicle
+        foreach ($validated['vehicles'] as $index => $productCode) {
             $product = Product::find($productCode);
             if ($product) {
                 $quantity = $validated['quantities'][$index] ?? 1;
@@ -148,14 +148,14 @@ class OrderController extends Controller
     {
         $order = Order::findOrFail($id);
         
-        // Get all available books/products grouped by productLine
-        $books = Product::with('productLine')->orderBy('productLine')->orderBy('productName')->get();
-        $booksByType = $books->groupBy('productLine');
+        // Get all available vehicles/products grouped by productLine
+        $vehicles = Product::with('productLine')->orderBy('productLine')->orderBy('productName')->get();
+        $vehiclesByType = $vehicles->groupBy('productLine');
         
-        // Get currently selected books for this order
-        $selectedBooks = $order->orderDetails->pluck('productCode')->toArray();
+        // Get currently selected vehicles for this order
+        $selectedVehicles = $order->orderDetails->pluck('productCode')->toArray();
         
-        return view('orders.edit', compact('order', 'booksByType', 'books', 'selectedBooks'));
+        return view('orders.edit', compact('order', 'vehiclesByType', 'vehicles', 'selectedVehicles'));
     }
 
     /**
@@ -172,8 +172,8 @@ class OrderController extends Controller
             'shippedDate' => 'nullable|date',
             'status' => 'required|in:Pending,Processing,Completed,Cancelled,Shipped',
             'comments' => 'nullable|string',
-            'books' => 'required|array',
-            'books.*' => 'required|string|exists:products,productCode',
+            'vehicles' => 'required|array',
+            'vehicles.*' => 'required|string|exists:products,productCode',
             'quantities' => 'required|array',
             'quantities.*' => 'required|integer|min:1',
         ]);
@@ -188,7 +188,7 @@ class OrderController extends Controller
             $currentOrderQuantities[$detail->productCode] = $detail->quantityOrdered;
         }
         
-        foreach ($validated['books'] as $index => $productCode) {
+        foreach ($validated['vehicles'] as $index => $productCode) {
             $product = Product::find($productCode);
             $quantity = $validated['quantities'][$index] ?? 1;
             
@@ -254,8 +254,8 @@ class OrderController extends Controller
         // Remove old order details
         $order->orderDetails()->delete();
 
-        // Add new order details for each selected book
-        foreach ($validated['books'] as $index => $productCode) {
+        // Add new order details for each selected vehicle
+        foreach ($validated['vehicles'] as $index => $productCode) {
             $product = Product::find($productCode);
             if ($product) {
                 $quantity = $validated['quantities'][$index] ?? 1;

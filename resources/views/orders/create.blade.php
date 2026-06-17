@@ -416,14 +416,14 @@
                     <!-- Vehicles Selection -->
                     <div class="vehicles-section">
                         <h3>Select Vehicles to Order</h3>
-                        @if($booksByType && count($booksByType) > 0)
-                            @foreach($booksByType as $category => $vehiclesOfCategory)
+                        @if($vehiclesByType && count($vehiclesByType) > 0)
+                            @foreach($vehiclesByType as $category => $vehiclesOfCategory)
                                 <div class="category-group">
                                     <label class="category-label">{{ $category }}</label>
                                     <div class="vehicle-items">
                                         @foreach($vehiclesOfCategory as $vehicle)
                                             <div class="vehicle-item">
-                                                <input type="checkbox" name="books[]" value="{{ $vehicle->productCode }}" 
+                                                <input type="checkbox" name="vehicles[]" value="{{ $vehicle->productCode }}" 
                                                     class="vehicle-checkbox" data-product-id="{{ $vehicle->productCode }}" 
                                                     data-product-name="{{ $vehicle->productName }}"
                                                     data-stock="{{ $vehicle->quantityInStock }}">
